@@ -8,6 +8,10 @@ Docs are embedded with [Ollama](https://ollama.com), indexed in [Qdrant](https:/
 
 ⚠️ This project was **vibe coded** — largely written by an AI assistant, with small additions and fixes from a human programmer. It works for its intended use, but expect the usual rough edges of AI-generated code: use at your own risk, review before deploying anything serious, and no warranty is provided.
 
+## Content
+
+Put docs in `docs/` (gitignored) and run `pnpm dev` to serve them. Directories need to have the same name as embedded files (embed `nestjs` directory, put docs in `docs/nestjs` directory etc.).
+
 ## Tools
 
 | Tool | What it does |
