@@ -16,7 +16,7 @@ const env = (k: string, d?: string): string => {
 const OLLAMA_URL = env("OLLAMA_URL");
 const MODEL = env("EMBED_MODEL", "bge-m3:latest"); // must match ingest model
 const COLLECTION = env("QDRANT_COLLECTION", "docs");
-const DOCS_ROOT = path.resolve(env("DOCS_ROOT", "/docs"));
+const DOCS_ROOT = path.resolve(env("DOCS_ROOT", "./docs"));
 const qdrant = new QdrantClient({
   url: env("QDRANT_URL", "http://localhost"),
   port: Number(env("QDRANT_PORT", "6333")),
