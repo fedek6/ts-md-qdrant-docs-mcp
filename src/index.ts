@@ -99,6 +99,45 @@ function getServer() {
   );
 
   server.registerTool(
+    "list_docsets",
+    {
+      title: "List doc sets",
+      description:
+        "List all distinct `docSet` values present in the indexed documentation, " +
+        "with the number of chunks per set. Pass one of these values as the `docSet` " +
+        "argument of search_docs to restrict a search to a single doc set.",
+      inputSchema: {},
+    },
+    async () => {
+      try {
+        const { hits } = await qdrant.facet(COLLECTION, {
+          key: "docSet",
+          limit: 100,
+        });
+        const docSets = hits.map((h) => ({
+          docSet: String(h.value),
+          chunks: h.count,
+        }));
+        return {
+          content: [{ type: "text", text: JSON.stringify(docSets, null, 2) }],
+        };
+      } catch (err) {
+        return {
+          isError: true,
+          content: [
+            {
+              type: "text",
+              text:
+                `Could not list doc sets: ${String(err)}. ` +
+                "This usually means the `docSet` payload field is not indexed in Qdrant.",
+            },
+          ],
+        };
+      }
+    },
+  );
+
+  server.registerTool(
     "get_document",
     {
       title: "Get full document",
