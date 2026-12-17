@@ -18,6 +18,7 @@ Put docs in `docs/` (gitignored) and run `pnpm dev` to serve them. Directories n
 | --- | --- |
 | `search_docs` | Semantic search over the indexed docs. Returns deduplicated, best-matching **files** with a snippet each. |
 | `get_document` | Reads the full markdown file for a `source` returned by `search_docs`. |
+| `list_docsets` | Lists every distinct `docSet` value in the collection (via Qdrant faceting), with chunk counts. |
 
 The two-step search → read flow is intentional: search returns partial snippets so the client can fetch whole files only when needed.
 
@@ -65,6 +66,25 @@ pnpm inspect  # MCP Inspector against the running server
 ```
 
 Connect any MCP client to `http://localhost:8000/mcp` (Streamable HTTP, stateless — a fresh server per request).
+
+## Docker
+
+```sh
+docker build -t ts-md-qdrant-docs-mcp .
+
+docker run --rm -p 8000:8000 \
+  -v "$(pwd)/docs:/app/docs:ro" \
+  -e OLLAMA_URL="http://192.168.1.100:11434" \
+  -e QDRANT_URL="http://qdrant.baby.org" \
+  -e QDRANT_PORT="80" \
+  ts-md-qdrant-docs-mcp
+```
+
+Notes:
+
+- `docs/` is mounted read-only at `/app/docs` — that's where `get_document` reads from (`DOCS_ROOT` defaults to `./docs`). Adjust the `-v` source or set `DOCS_ROOT` if your docs live elsewhere.
+- The image sets `HOST=0.0.0.0` so the server is reachable from outside the container. Don't pass `HOST=localhost` (e.g. via `--env-file .env`) or the port mapping won't work.
+- `OLLAMA_URL` is required; the container exits immediately if it's missing. Pass the remaining variables (`EMBED_MODEL`, `QDRANT_COLLECTION`, `QDRANT_API_KEY`) as needed.
 
 ## Architecture
 
