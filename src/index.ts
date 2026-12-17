@@ -5,7 +5,10 @@ import path from "node:path";
 import { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
 import { StreamableHTTPServerTransport } from "@modelcontextprotocol/sdk/server/streamableHttp.js";
 import { QdrantClient } from "@qdrant/js-client-rest";
+
 const QDRANT_API_KEY = process.env["QDRANT_API_KEY"] ?? undefined;
+const PORT = process.env["PORT"] ? Number(process.env["PORT"]) : 8000;
+const HOST = process.env["HOST"] ?? "localhost";
 
 const env = (k: string, d?: string): string => {
   const v = process.env[k] ?? d;
@@ -154,4 +157,4 @@ const notAllowed = (_: express.Request, res: express.Response) =>
 app.get("/mcp", notAllowed);
 app.delete("/mcp", notAllowed);
 
-app.listen(8000, "0.0.0.0", () => console.log("qdrant-docs MCP on :8000/mcp"));
+app.listen(PORT, HOST, () => console.log(`md-qdrant-docs MCP listening on http://${HOST}:${PORT}/mcp`));
