@@ -72,8 +72,9 @@ Connect any MCP client to `http://localhost:8000/mcp` (Streamable HTTP, stateles
 ```sh
 docker build -t ts-md-qdrant-docs-mcp .
 
-docker run --rm -p 8000:8000 \
+docker run -p 8000:8000 \
   -v "$(pwd)/docs:/app/docs:ro" \
+  --restart=unless-stopped \
   -e OLLAMA_URL="http://192.168.1.100:11434" \
   -e QDRANT_URL="http://qdrant.baby.org" \
   -e QDRANT_PORT="80" \
